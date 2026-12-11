@@ -1,0 +1,53 @@
+{
+  "analytics": [
+    {"metric": "search_appearances", "value": 120, "start": "2026-11-16", "end": "2026-11-22"},
+    {"metric": "profile_views", "value": 18, "start": "2026-11-16", "end": "2026-11-22"},
+    {"metric": "recruiter_contacts", "value": 6, "start": "2026-11-16", "end": "2026-11-22"},
+    {"metric": "relevant_recruiter_contacts", "value": 3, "start": "2026-11-16", "end": "2026-11-22"},
+    {"metric": "interviews", "value": 0, "start": "2026-11-16", "end": "2026-11-22"},
+    {"metric": "search_appearances", "value": 146, "start": "2026-11-24", "end": "2026-11-30"},
+    {"metric": "profile_views", "value": 26, "start": "2026-11-24", "end": "2026-11-30"},
+    {"metric": "recruiter_contacts", "value": 9, "start": "2026-11-24", "end": "2026-11-30"},
+    {"metric": "relevant_recruiter_contacts", "value": 5, "start": "2026-11-24", "end": "2026-11-30"},
+    {"metric": "interviews", "value": 1, "start": "2026-11-24", "end": "2026-11-30"},
+    {"metric": "search_appearances", "value": 141, "start": "2026-11-23", "end": "2026-11-29"}
+  ],
+  "jobs": [
+    {"job_id": "demo-01", "title": "Java Backend Engineer", "role": "Java backend", "posted_on": "2026-11-18", "company": "Example One", "description": "Java, Spring Boot, Kafka, PostgreSQL, REST API design, Docker and OAuth 2.0."},
+    {"job_id": "demo-02", "title": "Backend Engineer", "role": "Java backend", "posted_on": "2026-11-19", "company": "Example Two", "description": "Java microservices, distributed systems, Kubernetes, Redis and OpenTelemetry."},
+    {"job_id": "demo-03", "title": "Java Developer", "role": "Java backend", "posted_on": "2026-11-20", "company": "Example Three", "description": "Build REST APIs using Java, Spring Boot, gRPC, PostgreSQL and Kafka. Experience with event-driven architecture and API Gateway."},
+    {"job_id": "demo-04", "title": "Java Backend Developer", "role": "Java backend", "posted_on": "2026-11-21", "company": "Example Four", "description": "Java, Spring Boot, Kafka, Kubernetes, System Design and Oracle Cloud Infrastructure."},
+    {"job_id": "demo-05", "title": "Backend Software Engineer", "role": "Java backend", "posted_on": "2026-11-22", "company": "Example Five", "description": "Java, REST APIs, CI/CD, Redis, Docker, distributed systems and microservices."},
+    {"job_id": "demo-06", "title": "Backend Platform Engineer", "role": "Java backend", "posted_on": "2026-11-22", "company": "Example Six", "description": "Java, Spring Boot, Terraform, Apache Kafka, OpenTelemetry, Prometheus and observability. Maintain event-driven architecture and infrastructure as code."},
+    {"job_id": "demo-07", "title": "Platform Engineer", "role": "Platform engineering", "posted_on": "2026-11-22", "company": "Example Seven", "description": "Kubernetes, OCI, Terraform, Docker, Prometheus and Python."},
+    {"job_id": "demo-08", "title": "Backend Java Engineer", "role": "Java backend", "posted_on": "2026-10-20", "company": "Example Eight", "description": "Java, REST APIs, Spring Boot, PostgreSQL and Docker."},
+    {"job_id": "demo-09", "title": "Software Engineer II", "role": "Java backend", "posted_on": "2026-10-21", "company": "Example Nine", "description": "Java, microservices and relational databases."},
+    {"job_id": "demo-10", "title": "Java API Engineer", "role": "Java backend", "posted_on": "2026-10-22", "company": "Example Ten", "description": "Java, Spring Boot, OAuth 2.0 and REST APIs."},
+    {"job_id": "demo-copy", "title": "Java Backend Engineer", "role": "Java backend", "posted_on": "2026-11-18", "company": "Example One", "description": "Java, Spring Boot, Kafka, PostgreSQL, REST API design, Docker and OAuth 2.0."}
+  ],
+  "verified_skills": [
+    {"name": "Java", "evidence": "Synthetic Java API ownership", "experience_relevance": 1, "mandatory": true},
+    {"name": "Python", "evidence": "Synthetic operational scripts", "experience_relevance": 0.65},
+    {"name": "Spring Boot", "evidence": "Synthetic production-style API", "experience_relevance": 0.9},
+    {"name": "Distributed Systems", "evidence": "Synthetic multi-service design", "experience_relevance": 0.85},
+    {"name": "Microservices", "evidence": "Synthetic service deployment", "experience_relevance": 0.9},
+    {"name": "REST APIs", "aliases": ["REST API"], "evidence": "Synthetic API contract and tests", "experience_relevance": 0.9},
+    {"name": "Apache Kafka", "aliases": ["Kafka"], "evidence": "Synthetic event consumers", "experience_relevance": 0.8},
+    {"name": "PostgreSQL", "evidence": "Synthetic schema and queries", "experience_relevance": 0.75},
+    {"name": "Kubernetes", "evidence": "Synthetic service rollout", "experience_relevance": 0.85},
+    {"name": "Docker", "evidence": "Synthetic service images", "experience_relevance": 0.8},
+    {"name": "Oracle Cloud Infrastructure", "aliases": ["OCI"], "evidence": "Synthetic cloud deployment", "experience_relevance": 0.9},
+    {"name": "System Design", "evidence": "Synthetic service design reviews", "experience_relevance": 0.8},
+    {"name": "Redis", "evidence": "Synthetic caching layer", "experience_relevance": 0.7},
+    {"name": "OpenTelemetry", "evidence": "Synthetic trace instrumentation", "experience_relevance": 0.7},
+    {"name": "Prometheus", "evidence": "Synthetic monitoring rules", "experience_relevance": 0.7},
+    {"name": "CI/CD", "evidence": "Synthetic build workflow", "experience_relevance": 0.8},
+    {"name": "Terraform", "evidence": "Synthetic environment provisioning", "experience_relevance": 0.8},
+    {"name": "gRPC", "evidence": "Synthetic internal API", "experience_relevance": 0.7},
+    {"name": "Observability", "evidence": "Synthetic metrics and tracing", "experience_relevance": 0.85},
+    {"name": "Event-Driven Architecture", "evidence": "Synthetic event-driven service", "experience_relevance": 0.9},
+    {"name": "Infrastructure as Code", "aliases": ["IaC"], "evidence": "Synthetic infrastructure modules", "experience_relevance": 0.8},
+    {"name": "API Gateway", "evidence": "Synthetic request routing", "experience_relevance": 0.75},
+    {"name": "OAuth 2.0", "evidence": "Synthetic API authorization integration", "experience_relevance": 0.75}
+  ]
+}

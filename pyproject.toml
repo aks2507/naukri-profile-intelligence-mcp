@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "naukri-profile-intelligence-mcp"
+version = "0.1.0"
+description = "Local Naukri analytics and evidence-based skill recommendations over MCP"
+requires-python = ">=3.11"
+dependencies = ["mcp>=1.20,<2", "pydantic>=2.11,<3"]
+readme = "README.md"
+
+[project.scripts]
+naukri-intelligence-mcp = "naukri_intelligence.server:main"
+
+[tool.setuptools]
+packages = ["naukri_intelligence"]
