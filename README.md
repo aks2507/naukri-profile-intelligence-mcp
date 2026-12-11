@@ -78,10 +78,10 @@ The contact counts are fixtures used to verify the comparison. In real use, trac
 
 ## Download and run
 
-Use **Python 3.11 or newer** and a local MCP client such as Cline. On GitHub, open **Code** and copy the HTTPS clone URL, or choose **Download ZIP** and extract it. For a Git checkout, substitute the copied URL in the command below.
+Use **Python 3.11 or newer** and a local MCP client such as Cline. With repository access, clone it using the commands below or choose **Code → Download ZIP** on GitHub and extract it.
 
 ```bash
-git clone "YOUR-COPIED-HTTPS-URL" naukri-profile-intelligence-mcp
+git clone https://github.com/aks2507/naukri-profile-intelligence-mcp.git
 cd naukri-profile-intelligence-mcp
 ```
 
