@@ -8,12 +8,16 @@ NonEmpty = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)
 NonNegative = Annotated[int, Field(strict=True, ge=0)]
 Score = Annotated[float, Field(ge=0, le=1)]
 SkillsText = Annotated[str, Field(max_length=SKILLS_LIMIT)]
-ReportDays = Literal[7, 14, 30]
+ReportDays = Literal[7, 14, 30, 90]
 Metric = Literal[
     "search_appearances",
     "profile_views",
     "resume_downloads",
     "contact_details_views",
+    "recruiter_actions",
+    "interested_recruiters",
+    "recruiter_invites",
+    "profile_bookmarks",
     "recruiter_contacts",
     "relevant_recruiter_contacts",
     "interviews",

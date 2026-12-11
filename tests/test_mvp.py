@@ -55,6 +55,22 @@ class MvpTests(unittest.TestCase):
         report = performance_report(self.store, date(2026, 11, 8), 7, "naukri", None)
         self.assertEqual(report["current"]["metrics"][field]["value"], 41)
 
+    def test_90_day_dashboard_totals_keep_invites_and_contacts_separate(self):
+        start, end = date(2026, 8, 11), date(2026, 11, 8)
+        self.import_data(analytics=[
+            observation("search_appearances", start, end, 190),
+            observation("recruiter_actions", start, end, 12),
+            observation("recruiter_invites", start, end, 6),
+            observation("profile_bookmarks", start, end, 2),
+        ])
+        metrics = performance_report(self.store, end, 90, "naukri", None)["current"]["metrics"]
+        self.assertEqual(metrics["search_appearances"]["value"], 190)
+        self.assertEqual(metrics["recruiter_actions"]["value"], 12)
+        self.assertEqual(metrics["recruiter_invites"]["value"], 6)
+        self.assertEqual(metrics["profile_bookmarks"]["value"], 2)
+        self.assertIsNone(metrics["recruiter_contacts"]["value"])
+        self.assertIsNone(metrics["relevant_recruiter_contacts"]["value"])
+
     def test_bad_alias_rolls_back_entire_batch(self):
         self.import_data(verified_skills=[{"name": "Apache Kafka", "aliases": ["Kafka"], "evidence": "Maintained consumers"}])
         with self.assertRaisesRegex(ValueError, "more than one"):

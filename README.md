@@ -39,7 +39,7 @@ Add this entry to Cline’s MCP settings with absolute paths for your checkout a
 | Tool | Purpose |
 | --- | --- |
 | `import_naukri_data` | Accepts a structured `batch` of dated metric observations, job descriptions, verified skills, and optional recruiter search counts. Imports commit together and can be retried. |
-| `get_performance_report` | Compares two 7-, 14-, or 30-day windows. Set `compare_change_on` to compare windows around an edit and leave out the edit date. |
+| `get_performance_report` | Compares two 7-, 14-, 30-, or 90-day windows. Set `compare_change_on` to compare windows around an edit and leave out the edit date. |
 | `recommend_key_skills` | Recommends a skills string by target role, gives the character count, and describes which signals contributed to each selected skill. |
 | `record_profile_change` | Records the current baseline or a skills string you applied. Reports include recent versions and their exact saved text. |
 
