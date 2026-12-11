@@ -23,7 +23,7 @@ def make_server(store: Store) -> FastMCP:
 
     @server.tool(structured_output=True)
     def import_naukri_data(batch: ImportBatch) -> dict[str, Any]:
-        """Import dated analytics, role-tagged jobs, verified skills, or recruiter search evidence."""
+        """Import analytics, jobs, verified skills, profile search terms, or role-level recruiter evidence."""
         return store.import_batch(batch)
 
     @server.tool(structured_output=True)

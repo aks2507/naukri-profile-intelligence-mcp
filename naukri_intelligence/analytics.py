@@ -94,6 +94,7 @@ def performance_report(
         ):
             rows[row["metric"]].append(row)
         versions = store.read_versions(connection, as_of, limit=20)
+        search_terms = store.read_profile_search_terms(connection, source, as_of)
 
     previous = build_window(rows, previous_start, previous_end)
     current = build_window(rows, current_start, current_end)
@@ -118,4 +119,5 @@ def performance_report(
         "current": current,
         "changes": changes,
         "profile_versions": versions,
+        "latest_profile_search_terms": search_terms,
     }

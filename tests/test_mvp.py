@@ -107,6 +107,7 @@ class MvpTests(unittest.TestCase):
                 "role": "Backend", "start": "2026-11-02", "end": "2026-11-08",
                 "total_searches": 10, "counts": {"Kafka": 0},
             }],
+            profile_search_terms=[{"observed_on": "2026-11-08", "counts": {"C++": 17}}],
         )
         result = recommend_skills(self.store, " backend ", date(2026, 11, 8), 7, 1, 0)
         by_skill = {item["skill"]: item for item in result["selected_skills"]}
@@ -114,6 +115,16 @@ class MvpTests(unittest.TestCase):
         self.assertEqual(by_skill["Apache Kafka"]["signals"]["recruiter_search_evidence"], 0)
         self.assertIsNone(by_skill["C++"]["signals"]["recruiter_search_evidence"])
         self.assertFalse(result["recommend_change"])
+
+    def test_profile_terms_are_reported_as_of_capture_date_without_market_totals(self):
+        snapshot = {"observed_on": "2026-11-08", "counts": {"Python": 8, "Backend Developer": 2}}
+        self.assertEqual(self.import_data(profile_search_terms=[snapshot])["rows_changed"]["profile_search_terms"], 1)
+        self.assertEqual(self.import_data(profile_search_terms=[snapshot])["rows_changed"]["profile_search_terms"], 0)
+        report = performance_report(self.store, date(2026, 11, 8), 7, "naukri", None)
+        self.assertEqual(report["latest_profile_search_terms"]["counts"], snapshot["counts"])
+        self.assertIsNone(report["current"]["metrics"]["search_appearances"]["value"])
+        report = performance_report(self.store, date(2026, 11, 7), 7, "naukri", None)
+        self.assertIsNone(report["latest_profile_search_terms"])
 
     def test_unverified_current_skill_requires_review(self):
         self.import_data(

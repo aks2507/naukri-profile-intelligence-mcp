@@ -3,7 +3,9 @@ from datetime import date
 from pathlib import Path
 import sqlite3
 
-from .models import ImportBatch, Job, ProfileChange, RecruiterSearchEvidence, VerifiedSkill, normalize
+from .models import (
+    ImportBatch, Job, ProfileChange, ProfileSearchTerms, RecruiterSearchEvidence, VerifiedSkill, normalize,
+)
 
 
 SCHEMA = """
@@ -35,6 +37,12 @@ CREATE TABLE IF NOT EXISTS search_evidence (
     end TEXT NOT NULL,
     data TEXT NOT NULL,
     PRIMARY KEY (role_key, start, end)
+);
+CREATE TABLE IF NOT EXISTS profile_search_terms (
+    source TEXT NOT NULL,
+    observed_on TEXT NOT NULL,
+    data TEXT NOT NULL,
+    PRIMARY KEY (source, observed_on)
 );
 CREATE TABLE IF NOT EXISTS profile_versions (
     id INTEGER PRIMARY KEY,
@@ -122,6 +130,15 @@ class Store:
                     for item in batch.recruiter_search_evidence
                 ),
             ).rowcount
+            changed["profile_search_terms"] = connection.executemany(
+                """INSERT INTO profile_search_terms VALUES (?, ?, ?)
+                   ON CONFLICT (source, observed_on) DO UPDATE SET data = excluded.data
+                   WHERE profile_search_terms.data <> excluded.data""",
+                (
+                    (item.source, item.observed_on.isoformat(), item.model_dump_json())
+                    for item in batch.profile_search_terms
+                ),
+            ).rowcount
         return {"rows_changed": changed}
 
     def record_change(self, change: ProfileChange) -> dict:
@@ -166,3 +183,12 @@ class Store:
             (normalize(role), start.isoformat(), end.isoformat()),
         ).fetchone()
         return RecruiterSearchEvidence.model_validate_json(row["data"]) if row else None
+
+    @staticmethod
+    def read_profile_search_terms(connection, source: str, as_of: date) -> dict | None:
+        row = connection.execute(
+            """SELECT data FROM profile_search_terms WHERE source = ? AND observed_on <= ?
+               ORDER BY observed_on DESC LIMIT 1""",
+            (source, as_of.isoformat()),
+        ).fetchone()
+        return ProfileSearchTerms.model_validate_json(row["data"]).model_dump(mode="json") if row else None

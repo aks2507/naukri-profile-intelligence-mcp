@@ -95,16 +95,24 @@ class RecruiterSearchEvidence(ReportingPeriod):
         return self
 
 
+class ProfileSearchTerms(Input):
+    observed_on: date
+    counts: dict[NonEmpty, NonNegative] = Field(min_length=1)
+    source: NonEmpty = "naukri"
+
+
 class ImportBatch(Input):
     analytics: list[AnalyticsObservation] = Field(default_factory=list)
     jobs: list[Job] = Field(default_factory=list)
     verified_skills: list[VerifiedSkill] = Field(default_factory=list)
     recruiter_search_evidence: list[RecruiterSearchEvidence] = Field(default_factory=list)
+    profile_search_terms: list[ProfileSearchTerms] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def nonempty_batch(self) -> Self:
-        if not (self.analytics or self.jobs or self.verified_skills or self.recruiter_search_evidence):
-            raise ValueError("include at least one analytics item, job, skill, or search evidence row")
+        if not (self.analytics or self.jobs or self.verified_skills or self.recruiter_search_evidence
+                or self.profile_search_terms):
+            raise ValueError("include at least one analytics item, job, skill, or search terms row")
         return self
 
 
